@@ -4,7 +4,7 @@
 SIM ?= icarus
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = tt_um_mealy_refresh.v refresh_ctrl.v
+PROJECT_SOURCES = tt_um_earumee_mealy_refresh.v refresh_ctrl.v
 
 ifneq ($(GATES),yes)
 # RTL simulation
