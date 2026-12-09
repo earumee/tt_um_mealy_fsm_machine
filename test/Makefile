@@ -26,7 +26,7 @@ endif
 COMPILE_ARGS += -I$(SRC_DIR)
 VERILOG_SOURCES += $(PWD)/tb.v
 TOPLEVEL = tb
-COCOTB_TEST_MODULES = test
+MODULE = test
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
 
