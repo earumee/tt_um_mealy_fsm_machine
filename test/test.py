@@ -23,7 +23,7 @@ async def next_refresh(dut, limit=200):
 
 @cocotb.test()
 async def test_refresh_intervals(dut):
-    clock = Clock(dut.clk, 100, unit="ns")  # 10 MHz
+    clock = Clock(dut.clk, 100, units="ns")  # 10 MHz
     cocotb.start_soon(clock.start())
 
     dut.ena.value = 1
