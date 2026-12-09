@@ -1,30 +1,29 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "Mealy DRAM Refresh Controller"   # Project title
+  author:       "emmanuel arum"                       # Your name
+  discord:      "earumee"                                # Your discord username (optional)
+  description:  "Temperature-aware DRAM refresh controller built as a Mealy FSM"
+  language:     "Verilog"
+  clock_hz:     10000000                          # 10 MHz: 78 cycles = 7.8 us
 
   # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+  tiles: "1x1"
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  top_module:  "tt_um_earumee_mealy_refresh"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
-    - "project.v"
+    - "tt_um_earumee_mealy_refresh.v"
+    - "refresh_ctrl.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
+  ui[0]: "hot (temperature sensor flag)"
+  ui[1]: "busy (memory access in progress)"
   ui[2]: ""
   ui[3]: ""
   ui[4]: ""
@@ -33,11 +32,11 @@ pinout:
   ui[7]: ""
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
+  uo[0]: "pre_cmd (precharge-all command)"
+  uo[1]: "ref_cmd (refresh command)"
+  uo[2]: "state bit 0"
+  uo[3]: "state bit 1"
+  uo[4]: "hot_sync (synchronized hot flag)"
   uo[5]: ""
   uo[6]: ""
   uo[7]: ""
@@ -54,3 +53,4 @@ pinout:
 
 # Do not change!
 yaml_version: 6
+
