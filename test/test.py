@@ -7,12 +7,16 @@ from cocotb.triggers import ClockCycles, FallingEdge
 NORMAL_INT = 78
 HOT_INT = 39
 
+def uo_bit(dut, i):
+    """Return bit i of uo_out as '0', '1', 'x' or 'z' without crashing on X."""
+    return str(dut.uo_out.value)[-1 - i]
+
 
 async def next_refresh(dut, limit=200):
     """Wait for the next pre_cmd pulse; return the number of cycles it took."""
     for n in range(1, limit + 1):
         await FallingEdge(dut.clk)
-        if int(dut.uo_out.value) & 0x1:
+        if uo_bit(dut, 0) == "1":
             return n
     raise AssertionError("no refresh seen")
 
