@@ -1,8 +1,6 @@
 `default_nettype none
 `timescale 1ns / 1ps
 
-// Wrapper testbench: instantiates the design and dumps waveforms.
-// The stimulus and checks are in test.py (cocotb).
 module tb ();
 
   initial begin
@@ -20,7 +18,16 @@ module tb ();
   wire [7:0] uio_out;
   wire [7:0] uio_oe;
 
+`ifdef GL_TEST
+  wire VPWR = 1'b1;
+  wire VGND = 1'b0;
+`endif
+
   tt_um_earumee_mealy_refresh user_project (
+`ifdef GL_TEST
+      .VPWR(VPWR),
+      .VGND(VGND),
+`endif
       .ui_in  (ui_in),
       .uo_out (uo_out),
       .uio_in (uio_in),
